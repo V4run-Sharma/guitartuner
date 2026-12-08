@@ -1,0 +1,44 @@
+src/App.svelte
+  s_3d9c20c4c3ed87::t_66cae289e23290 175,265
+  s_3d9c20c4c3ed87::t_b68dbf1149aed0 252,277,310
+  s_3d9c20c4c3ed87::t_f59e9876c02696 151
+src/components/Strobe.svelte
+  s_3d9c20c4c3ed87::t_b68dbf1149aed0 118
+src/components/MetronomeView.svelte
+  s_3d9c20c4c3ed87::t_66cae289e23290 75,131,138
+  s_3d9c20c4c3ed87::t_b09c371e9d4ec8 22-28,103,115,123
+  s_3d9c20c4c3ed87::t_b68dbf1149aed0 152
+  s_3d9c20c4c3ed87::t_3831729b59d3f1 96,108,121,151
+src/components/BottomSheet.svelte
+  s_3d9c20c4c3ed87::t_b68dbf1149aed0 51,54,68-69
+src/lib/pitch-processor.ts
+  s_3d9c20c4c3ed87::t_8c72c2247d4d85 146-147
+src/main.ts
+  s_3d9c20c4c3ed87::t_b09c371e9d4ec8 24
+src/components/TuningPicker.svelte
+  s_3d9c20c4c3ed87::t_b68dbf1149aed0 79
+  s_3d9c20c4c3ed87::t_66cae289e23290 80
+src/components/Segmented.svelte
+  s_3d9c20c4c3ed87::t_66cae289e23290 11
+  s_3d9c20c4c3ed87::t_b68dbf1149aed0 19
+index.html
+  s_3d9c20c4c3ed87::t_b09c371e9d4ec8 18
+pwa-assets.config.ts
+  s_3d9c20c4c3ed87::t_665a2a9e3145a4 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "10250c3faf0ce206ad882fd7c02dc2b07602c9b8",
+  "prompts": {},
+  "sessions": {
+    "s_3d9c20c4c3ed87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58d63c3e-e32c-484d-a8e7-40a898e6e74d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
