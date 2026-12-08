@@ -1,0 +1,27 @@
+src/components/SettingsSheet.svelte
+  s_3d9c20c4c3ed87::t_672e77433ab9ce 2,41-44,83-86
+  s_3d9c20c4c3ed87::t_49995d14aa5744 87-88
+src/lib/settings.ts
+  s_3d9c20c4c3ed87::t_672e77433ab9ce 5,12-13,35,79
+src/components/Strobe.svelte
+  s_3d9c20c4c3ed87::t_7346f263fc18d4 1-117,119-123
+  s_3d9c20c4c3ed87::t_7687db93420348 118
+src/App.svelte
+  s_3d9c20c4c3ed87::t_672e77433ab9ce 6,192-196
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "5c7c71cc3e4c949daa77313620aa18aa51a36ab9",
+  "prompts": {},
+  "sessions": {
+    "s_3d9c20c4c3ed87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58d63c3e-e32c-484d-a8e7-40a898e6e74d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
