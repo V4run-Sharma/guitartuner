@@ -17,6 +17,9 @@ html {
 
 html,
 body {
+  /* The app is a fixed full-screen surface; the document itself never scrolls or bounces. */
+  height: 100%;
+  overflow: hidden;
   color: #e7e7ee;
   color-scheme: dark;
   overscroll-behavior: none;

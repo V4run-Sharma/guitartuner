@@ -153,7 +153,7 @@
   ></div>
 </div>
 
-<main class="mx-auto flex h-dvh max-w-md flex-col px-4 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] pb-[max(1rem,env(safe-area-inset-bottom))]">
+<main class="fixed inset-0 mx-auto flex max-w-md flex-col px-4 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] pb-[max(1rem,env(safe-area-inset-bottom))]">
   <header class="flex items-center gap-3">
     <div class="flex-1">
       <Segmented label="Tuner mode" options={modeOptions} bind:value={settings.mode} />
