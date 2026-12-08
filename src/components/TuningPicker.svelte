@@ -77,7 +77,7 @@
         aria-selected={selected}
         onclick={() => choose(t.id)}
         class="flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition outline-hidden focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-inset active:scale-[0.99]
-          {selected ? 'border-sky-400/60 bg-sky-400/10' : 'border-white/5 bg-white/3 active:bg-white/7'}"
+          {selected ? 'border-sky-400/60 bg-sky-400/10' : 'border-white/5 bg-white/3'}"
       >
         <span class="min-w-0 flex-1 text-[15px] leading-tight font-medium {selected ? 'text-sky-200' : 'text-zinc-100'}">{t.name}</span>
         <span class="flex shrink-0 gap-0.5">

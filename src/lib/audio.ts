@@ -1,3 +1,4 @@
+import type { PhaseReading } from './strobe'
 import workletUrl from './pitch-processor.ts?worker&url'
 
 export interface PitchReading {
@@ -10,6 +11,11 @@ export interface PitchReading {
   /** Guided-search result near the note passed to `track()`; 0 when not tracking. */
   trackFreq: number
   trackClarity: number
+}
+
+/** A strobe phase reading; `id` is the target it was measured against (see `PitchListener.strobe`). */
+export interface StrobeReading extends PhaseReading {
+  id: number
 }
 
 /** What the browser actually applied to the mic, for diagnosing quiet or cut-off input. */
@@ -39,10 +45,17 @@ export class PitchListener {
   private stream: MediaStream | null = null
   private node: AudioWorkletNode | null = null
   private readonly onReading: (r: PitchReading) => void
+  private readonly onStrobe: (r: StrobeReading) => void
   private readonly onVisibility = () => this.handleVisibility()
 
-  constructor(onReading: (r: PitchReading) => void) {
+  constructor(onReading: (r: PitchReading) => void, onStrobe: (r: StrobeReading) => void) {
     this.onReading = onReading
+    this.onStrobe = onStrobe
+  }
+
+  /** Compare the input's phase against `freq` Hz (0 to stop). Readings come back tagged with `id`. */
+  strobe(freq: number, id: number): void {
+    this.node?.port.postMessage({ strobe: { freq, id } })
   }
 
   private tracked = 0
@@ -98,7 +111,10 @@ export class PitchListener {
         channelCount: 1,
         channelCountMode: 'explicit',
       })
-      node.port.onmessage = (e: MessageEvent<PitchReading>) => this.onReading(e.data)
+      node.port.onmessage = (e: MessageEvent<PitchReading | { strobe: StrobeReading }>) => {
+        if ('strobe' in e.data) this.onStrobe(e.data.strobe)
+        else this.onReading(e.data)
+      }
 
       // Keep the worklet in the rendering graph without making any sound.
       const mute = ctx.createGain()

@@ -1,6 +1,7 @@
 import { PitchListener, type MicInfo, type PitchReading } from './audio'
 import { accept } from './gate'
 import { smoothingWindow, type Settings } from './settings'
+import { StrobeState } from './strobe'
 
 /** Drop the filter history after this much silence so a new note starts clean. */
 const NOTE_GAP_MS = 300
@@ -26,6 +27,9 @@ export class Tuner {
   /** What the browser applied to the mic once listening (for the settings mic check). */
   micInfo = $state<MicInfo | null>(null)
 
+  /** Phase readings for the strobe display (read every frame, so not reactive). */
+  readonly strobe = new StrobeState()
+
   private readonly getSettings: () => Settings
   private readonly listener: PitchListener
   private history: number[] = []
@@ -33,7 +37,10 @@ export class Tuner {
 
   constructor(getSettings: () => Settings) {
     this.getSettings = getSettings
-    this.listener = new PitchListener((r) => this.onReading(r))
+    this.listener = new PitchListener(
+      (r) => this.onReading(r),
+      (r) => this.strobe.update(r.id, r),
+    )
   }
 
   async start(): Promise<void> {
@@ -51,7 +58,15 @@ export class Tuner {
     }
   }
 
+  /** Point the strobe at a frequency to compare against (0 to turn it off). */
+  setStrobeTarget(freq: number): void {
+    if (freq === this.strobe.freq) return
+    this.strobe.reset(freq)
+    this.listener.strobe(freq, this.strobe.id)
+  }
+
   async stop(): Promise<void> {
+    this.strobe.reset(0)
     await this.listener.stop()
     this.listening = false
     this.active = false

@@ -83,6 +83,13 @@
   const toneColor = $derived(TONE_COLORS[tone])
   const glowOn = $derived(tone !== 'idle' && tuner.active)
 
+  // The strobe compares the input's phase against the note being tuned to, so it only runs
+  // while that display is on and a note has been picked up.
+  $effect(() => {
+    const freq = settings.display === 'strobe' && tuner.listening ? (target?.freq ?? 0) : 0
+    untrack(() => tuner.setStrobeTarget(freq))
+  })
+
   // Mark a string as tuned once it has stayed in range for a moment.
   let inTuneSince = 0
   let inTuneString = -1
@@ -190,7 +197,7 @@
     <!-- The gauge scales to whatever height is left, so the page fits short and tall screens. -->
     <div class="relative min-h-0 w-full flex-1 px-1">
       {#if settings.display === 'strobe'}
-        <Strobe {cents} tolerance={settings.tolerance} {tone} live={tuner.active} />
+        <Strobe strobe={tuner.strobe} {cents} tolerance={settings.tolerance} {tone} live={tuner.active} />
       {:else}
         <Gauge {cents} tolerance={settings.tolerance} {tone} live={tuner.active} />
       {/if}

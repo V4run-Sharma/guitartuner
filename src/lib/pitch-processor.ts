@@ -1,3 +1,5 @@
+// noinspection JSSuspiciousNameCombination
+
 /**
  * AudioWorklet that detects the pitch of the microphone signal off the main thread.
  *
@@ -6,7 +8,12 @@
  *
  * Posts `{ freq, clarity, rms }` to the main thread every HOP samples.
  * `freq` is 0 when no confident pitch was found.
+ *
+ * It also runs the strobe's phase tracker against a target frequency the main thread sets,
+ * posting `{ strobe: { id, phase, amp } }` every STROBE_HOP samples (see strobe.ts).
  */
+
+import { PhaseTracker } from './strobe'
 
 // Globals that exist inside AudioWorkletGlobalScope but not in the DOM typings.
 declare const sampleRate: number
@@ -28,6 +35,8 @@ const SILENCE_RMS = 0.00003 // ~-90 dBFS: skip analysis only on near-digital sil
  * signal-to-noise ratio a lot, so a fading string stays readable for much longer.
  */
 const LOWPASS_HZ = 1500
+/** Samples between strobe phase readings (~94 a second at 48 kHz). */
+const STROBE_HOP = 512
 /** How far either side of the followed note the guided search looks. */
 const GUIDE_CENTS = 40
 
@@ -135,11 +144,19 @@ class PitchProcessor extends AudioWorkletProcessor {
   private readonly lowpass = [new Biquad(LOWPASS_HZ, 0.5412), new Biquad(LOWPASS_HZ, 1.3066)]
   /** Frequency of the note the main thread is following, or 0 for none. */
   private trackFreq = 0
+  private readonly phaseTracker = new PhaseTracker(sampleRate)
+  private strobeId = 0
+  private strobeSince = 0
 
   constructor() {
     super()
-    this.port.onmessage = (e: MessageEvent<{ track: number }>) => {
-      this.trackFreq = e.data.track > 0 ? e.data.track : 0
+    this.port.onmessage = (e: MessageEvent<{ track?: number; strobe?: { freq: number; id: number } }>) => {
+      if (e.data.track !== undefined) this.trackFreq = e.data.track > 0 ? e.data.track : 0
+      if (e.data.strobe) {
+        this.strobeId = e.data.strobe.id
+        this.strobeSince = 0
+        this.phaseTracker.setFreq(e.data.strobe.freq)
+      }
     }
   }
 
@@ -150,9 +167,19 @@ class PitchProcessor extends AudioWorkletProcessor {
     if (!channel) return true
 
     const [lp1, lp2] = this.lowpass
+    const tracking = this.phaseTracker.active
     for (let i = 0; i < channel.length; i++) {
-      this.ring[this.writePos] = lp2.step(lp1.step(channel[i]))
+      const y = lp2.step(lp1.step(channel[i]))
+      this.ring[this.writePos] = y
       this.writePos = (this.writePos + 1) % WINDOW
+      if (tracking) this.phaseTracker.step(y)
+    }
+    if (tracking) {
+      this.strobeSince += channel.length
+      if (this.strobeSince >= STROBE_HOP) {
+        this.strobeSince = 0
+        this.port.postMessage({ strobe: { id: this.strobeId, ...this.phaseTracker.read() } })
+      }
     }
     this.sinceLast += channel.length
     if (this.sinceLast >= HOP) {
