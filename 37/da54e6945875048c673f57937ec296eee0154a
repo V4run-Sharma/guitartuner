@@ -1,0 +1,31 @@
+src/components/TuningPicker.svelte
+  s_ede3fbff30629d::t_ff99d4f69e4329 80
+src/lib/strobe.ts
+  s_ede3fbff30629d::t_50bf5faa86d3a4 1-125
+src/App.svelte
+  s_ede3fbff30629d::t_6a5220b8af2676 86-92,200
+src/lib/pitch-processor.ts
+  s_ede3fbff30629d::t_6a5220b8af2676 11-13,16-17,38-39,147-149,153-159,170,172-173,175-182
+src/lib/tuner.svelte.ts
+  s_ede3fbff30629d::t_6a5220b8af2676 4,30-32,40-43,61-67,69
+src/components/Strobe.svelte
+  s_ede3fbff30629d::t_001c53d03076fd 2,6-8,16,18,20-21,27,30,32,34,54-57,64-70,74-76,80-86,95-97,107
+src/lib/audio.ts
+  s_ede3fbff30629d::t_6a5220b8af2676 1,16-20,48,51,53-58,114-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "37da54e6945875048c673f57937ec296eee0154a",
+  "prompts": {},
+  "sessions": {
+    "s_ede3fbff30629d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32cf4574-1cf4-4243-a810-dd010437ab87",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
