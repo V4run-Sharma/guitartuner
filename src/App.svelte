@@ -3,6 +3,7 @@
   import Gauge, { TONE_COLORS, type Tone } from './components/Gauge.svelte'
   import MetronomeView from './components/MetronomeView.svelte'
   import Segmented from './components/Segmented.svelte'
+  import Strobe from './components/Strobe.svelte'
   import SettingsSheet from './components/SettingsSheet.svelte'
   import TuningPicker from './components/TuningPicker.svelte'
   import { centsBetween, freqToMidi, midiToFreq, noteFromMidi, parseNote, specName } from './lib/music'
@@ -188,7 +189,11 @@
   <section class="flex min-h-0 flex-1 flex-col items-center pt-4" aria-live="polite">
     <!-- The gauge scales to whatever height is left, so the page fits short and tall screens. -->
     <div class="relative min-h-0 w-full flex-1 px-1">
-      <Gauge {cents} tolerance={settings.tolerance} {tone} live={tuner.active} />
+      {#if settings.display === 'strobe'}
+        <Strobe {cents} tolerance={settings.tolerance} {tone} live={tuner.active} />
+      {:else}
+        <Gauge {cents} tolerance={settings.tolerance} {tone} live={tuner.active} />
+      {/if}
     </div>
 
     <div class="relative flex h-32 short:h-24 items-center justify-center">

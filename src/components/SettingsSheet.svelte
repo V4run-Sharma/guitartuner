@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { A4_MAX, A4_MIN, DEFAULT_SETTINGS, TOLERANCES, gateDb, type Response, type Settings } from '../lib/settings'
+  import { A4_MAX, A4_MIN, DEFAULT_SETTINGS, TOLERANCES, gateDb, type Display, type Response, type Settings } from '../lib/settings'
   import type { MicInfo } from '../lib/audio'
   import type { Accidentals } from '../lib/music'
   import BottomSheet from './BottomSheet.svelte'
@@ -38,6 +38,10 @@
     { value: 'balanced', label: 'Balanced' },
     { value: 'stable', label: 'Stable' },
   ]
+  const displayOptions: { value: Display; label: string }[] = [
+    { value: 'needle', label: 'Needle' },
+    { value: 'strobe', label: 'Strobe' },
+  ]
   const accidentalOptions: { value: Accidentals; label: string }[] = [
     { value: 'sharps', label: 'C♯ D♯ F♯' },
     { value: 'flats', label: 'D♭ E♭ G♭' },
@@ -74,6 +78,12 @@
           {/if}
         </p>
       </div>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="text-sm font-medium">Display</h3>
+      <Segmented label="Display" options={displayOptions} bind:value={settings.display} />
+      <p class="text-xs text-zinc-500">Strobe bands drift right when sharp, left when flat, and stand still when in tune.</p>
     </section>
 
     <section class="space-y-3">

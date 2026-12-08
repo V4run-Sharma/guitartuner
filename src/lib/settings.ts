@@ -2,12 +2,15 @@ import type { Accidentals } from './music'
 import { DEFAULT_TUNING_ID, findTuning } from './tunings'
 
 export type Mode = 'instrument' | 'chromatic' | 'metronome'
+export type Display = 'needle' | 'strobe'
 export type Response = 'fast' | 'balanced' | 'stable'
 /** Clicks per beat: 1 = quarters, 2 = eighths, 3 = triplets, 4 = sixteenths. */
 export type Subdivision = 1 | 2 | 3 | 4
 
 export interface Settings {
   mode: Mode
+  /** How the tuner shows pitch error. */
+  display: Display
   tuningId: string
   /** Reference pitch for A4 in Hz. */
   a4: number
@@ -29,6 +32,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   mode: 'instrument',
+  display: 'needle',
   tuningId: DEFAULT_TUNING_ID,
   a4: 440,
   sensitivity: 6,
@@ -72,6 +76,7 @@ export function loadSettings(): Settings {
     if (!TOLERANCES.includes(s.tolerance)) s.tolerance = DEFAULT_SETTINGS.tolerance
     if (!['fast', 'balanced', 'stable'].includes(s.response)) s.response = DEFAULT_SETTINGS.response
     if (!['instrument', 'chromatic', 'metronome'].includes(s.mode)) s.mode = 'instrument'
+    if (s.display !== 'strobe') s.display = 'needle'
     s.bpm = clamp(Math.round(Number(s.bpm) || DEFAULT_SETTINGS.bpm), BPM_MIN, BPM_MAX)
     s.beats = clamp(Math.round(Number(s.beats) || DEFAULT_SETTINGS.beats), BEATS_MIN, BEATS_MAX)
     if (![1, 2, 3, 4].includes(s.subdivision)) s.subdivision = 1
