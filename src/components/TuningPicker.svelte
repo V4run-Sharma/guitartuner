@@ -48,7 +48,7 @@
   aria-haspopup="dialog"
   aria-expanded={open}
   onclick={show}
-  class="group flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition active:scale-[0.99] active:bg-white/[0.07]"
+  class="group flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/4 px-4 py-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition active:scale-[0.99]"
 >
   <span class="min-w-0 flex-1">
     <span class="block text-[11px] font-semibold tracking-[0.14em] text-zinc-500 uppercase">{current.instrument.name}</span>
@@ -76,8 +76,8 @@
         role="option"
         aria-selected={selected}
         onclick={() => choose(t.id)}
-        class="flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-inset active:scale-[0.99]
-          {selected ? 'border-sky-400/60 bg-sky-400/10' : 'border-white/5 bg-white/[0.03] active:bg-white/[0.07]'}"
+        class="flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition outline-hidden focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-inset active:scale-[0.99]
+          {selected ? 'border-sky-400/60 bg-sky-400/10' : 'border-white/5 bg-white/3 active:bg-white/7'}"
       >
         <span class="min-w-0 flex-1 text-[15px] leading-tight font-medium {selected ? 'text-sky-200' : 'text-zinc-100'}">{t.name}</span>
         <span class="flex shrink-0 gap-0.5">

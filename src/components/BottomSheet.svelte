@@ -27,7 +27,7 @@
   onclose={() => (open = false)}
   onclick={(e) => e.target === dialog && (open = false)}
   style:height
-  class="sheet mx-auto mt-auto mb-0 w-full max-w-md overflow-hidden rounded-t-[28px] border border-b-0 border-white/10 bg-panel/95 p-0 text-zinc-100 shadow-[0_-20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop:bg-black/60 backdrop:backdrop-blur-sm
+  class="mx-auto mt-auto mb-0 w-full max-w-md overflow-hidden rounded-t-[28px] border border-b-0 border-white/10 p-0 text-zinc-100 shadow-[0_-20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop:bg-black/60
     {height ? '' : 'max-h-[88dvh]'}"
 >
   <div class="flex h-full max-h-[inherit] flex-col">
@@ -48,10 +48,10 @@
 </dialog>
 
 <style>
-  .sheet[open] {
+  dialog[open] {
     animation: sheet-up 280ms cubic-bezier(0.2, 0.9, 0.3, 1);
   }
-  .sheet[open]::backdrop {
+  dialog[open]::backdrop {
     animation: fade-in 200ms ease-out;
   }
   @keyframes sheet-up {
@@ -65,8 +65,8 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .sheet[open],
-    .sheet[open]::backdrop {
+    dialog[open],
+    dialog[open]::backdrop {
       animation: none;
     }
   }

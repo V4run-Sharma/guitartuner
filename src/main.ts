@@ -21,7 +21,7 @@ function revealWhenSettled(): void {
     const now = size()
     stable = now === last ? stable + 1 : 0
     last = now
-    if (stable >= STABLE_FRAMES || performance.now() - start > MAX_WAIT_MS) target.classList.add('ready')
+    if (stable >= STABLE_FRAMES || performance.now() - start > MAX_WAIT_MS) target.style.opacity = '1'
     else requestAnimationFrame(check)
   }
   requestAnimationFrame(check)

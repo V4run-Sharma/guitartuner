@@ -47,10 +47,6 @@ export class PitchListener {
 
   private tracked = 0
 
-  get running(): boolean {
-    return this.ctx !== null
-  }
-
   /** Tell the worklet which note to run its guided search around (0 to stop). */
   track(freq: number): void {
     // Only message the worklet when it actually changes (more than ~2 cents, or on/off).

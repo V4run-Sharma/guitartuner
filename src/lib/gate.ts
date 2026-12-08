@@ -35,6 +35,8 @@ export interface Reading {
 
 /**
  * Returns the frequency to use for this reading, or null when it should be ignored.
+ * @param r
+ * @param sensitivity
  * @param tracking frequency of the note currently being followed, or null when none.
  */
 export function accept(r: Reading, sensitivity: number, tracking: number | null): number | null {

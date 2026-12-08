@@ -19,6 +19,13 @@
 
   const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
+  /** Run an action on Enter or Space (the pointer handlers don't fire for keyboard presses). */
+  function onActivateKey(e: KeyboardEvent, action: () => void) {
+    if (e.key !== 'Enter' && e.key !== ' ') return
+    e.preventDefault()
+    action()
+  }
+
   function nudgeBpm(delta: number) {
     settings.bpm = clamp(settings.bpm + delta, BPM_MIN, BPM_MAX)
   }
@@ -65,7 +72,7 @@
             : 'scale-110 border-sky-300 bg-sky-400 shadow-[0_0_18px_rgba(56,189,248,0.7)]'
           : accented
             ? 'border-amber-400/50 bg-amber-400/10'
-            : 'border-white/15 bg-white/[0.06]'}"
+            : 'border-white/15 bg-white/6'}"
       ></span>
     {/each}
   </div>
@@ -86,34 +93,34 @@
   <div class="flex w-full items-center gap-3">
     <button
       type="button"
-      class="size-12 shrink-0 touch-none rounded-xl border border-white/10 bg-white/[0.04] text-2xl text-zinc-200 select-none active:bg-white/10 disabled:opacity-30"
+      class="size-12 shrink-0 touch-none rounded-xl border border-white/10 bg-white/4 text-2xl text-zinc-200 select-none disabled:opacity-30"
       aria-label="Slower"
       disabled={settings.bpm <= BPM_MIN}
       onpointerdown={() => startHold(-1)}
       onpointerup={endHold}
       onpointerleave={endHold}
       onpointercancel={endHold}
-      onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), nudgeBpm(-1))}>−</button
+      onkeydown={(e) => onActivateKey(e, () => nudgeBpm(-1))}>−</button
     >
     <input type="range" min={BPM_MIN} max={BPM_MAX} step="1" bind:value={settings.bpm} class="min-w-0 flex-1 accent-sky-400" aria-label="Tempo" />
     <button
       type="button"
-      class="size-12 shrink-0 touch-none rounded-xl border border-white/10 bg-white/[0.04] text-2xl text-zinc-200 select-none active:bg-white/10 disabled:opacity-30"
+      class="size-12 shrink-0 touch-none rounded-xl border border-white/10 bg-white/4 text-2xl text-zinc-200 select-none disabled:opacity-30"
       aria-label="Faster"
       disabled={settings.bpm >= BPM_MAX}
       onpointerdown={() => startHold(1)}
       onpointerup={endHold}
       onpointerleave={endHold}
       onpointercancel={endHold}
-      onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), nudgeBpm(1))}>+</button
+      onkeydown={(e) => onActivateKey(e, () => nudgeBpm(1))}>+</button
     >
   </div>
 
   <button
     type="button"
-    class="h-11 w-32 touch-manipulation rounded-full border border-white/10 bg-white/[0.04] text-sm font-semibold tracking-wide text-zinc-200 select-none active:scale-95 active:bg-white/10"
+    class="h-11 w-32 touch-manipulation rounded-full border border-white/10 bg-white/4 text-sm font-semibold tracking-wide text-zinc-200 select-none active:scale-95"
     onpointerdown={tap}
-    onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), tap())}
+    onkeydown={(e) => onActivateKey(e, tap)}
   >
     Tap tempo
   </button>
@@ -121,14 +128,14 @@
 
 <div class="mb-4 flex h-28 flex-col justify-end gap-3">
   <div class="flex items-center gap-3">
-    <div class="flex flex-1 items-center rounded-xl border border-white/10 bg-white/[0.04] p-1">
+    <div class="flex flex-1 items-center rounded-xl border border-white/10 bg-white/4 p-1">
       <button type="button" class="size-9 rounded-lg text-xl text-zinc-300 active:bg-white/10 disabled:opacity-30" aria-label="Fewer beats per bar" disabled={settings.beats <= BEATS_MIN} onclick={() => (settings.beats = Math.max(BEATS_MIN, settings.beats - 1))}>−</button>
       <span class="flex-1 text-center text-sm text-zinc-400"><span class="font-semibold text-zinc-100 tabular-nums">{settings.beats}</span> beats / bar</span>
       <button type="button" class="size-9 rounded-lg text-xl text-zinc-300 active:bg-white/10 disabled:opacity-30" aria-label="More beats per bar" disabled={settings.beats >= BEATS_MAX} onclick={() => (settings.beats = Math.min(BEATS_MAX, settings.beats + 1))}>+</button>
     </div>
     <button
       type="button"
-      class="h-11 rounded-xl border px-4 text-sm font-medium transition-colors {settings.accent ? 'border-amber-400/40 bg-amber-400/10 text-amber-300' : 'border-white/10 bg-white/[0.04] text-zinc-400'}"
+      class="h-11 rounded-xl border px-4 text-sm font-medium transition-colors {settings.accent ? 'border-amber-400/40 bg-amber-400/10 text-amber-300' : 'border-white/10 bg-white/4 text-zinc-400'}"
       aria-pressed={settings.accent}
       onclick={() => (settings.accent = !settings.accent)}
     >
@@ -141,8 +148,8 @@
 <button
   type="button"
   class="flex h-14 w-full items-center justify-center gap-2 rounded-2xl text-lg font-semibold transition active:scale-[0.99] {metronome.playing
-    ? 'border border-white/10 bg-white/[0.03] text-zinc-300 active:bg-white/[0.07]'
-    : 'bg-gradient-to-b from-sky-400 to-sky-600 text-white shadow-[0_10px_30px_-8px_rgba(56,189,248,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] active:brightness-95'}"
+    ? 'border border-white/10 text-zinc-300 active:bg-white/7'
+    : 'bg-linear-to-b from-sky-400 to-sky-600 text-white shadow-[0_10px_30px_-8px_rgba(56,189,248,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] active:brightness-95'}"
   onclick={() => metronome.toggle()}
 >
   {#if metronome.playing}

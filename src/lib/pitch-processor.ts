@@ -143,6 +143,8 @@ class PitchProcessor extends AudioWorkletProcessor {
     }
   }
 
+  /** Called by the audio engine for every block of samples (an AudioWorkletProcessor hook, never called directly). */
+  // noinspection JSUnusedGlobalSymbols
   process(inputs: Float32Array[][]): boolean {
     const channel = inputs[0]?.[0]
     if (!channel) return true

@@ -100,9 +100,9 @@
     <section class="space-y-3">
       <h3 class="text-sm font-medium">Reference pitch</h3>
       <div class="flex items-center gap-3">
-        <button type="button" class="size-11 rounded-xl bg-black/40 text-xl active:bg-white/10 disabled:opacity-30" onclick={() => nudgeA4(-1)} disabled={settings.a4 <= A4_MIN} aria-label="Lower reference pitch">−</button>
+        <button type="button" class="size-11 rounded-xl bg-black/40 text-xl disabled:opacity-30" onclick={() => nudgeA4(-1)} disabled={settings.a4 <= A4_MIN} aria-label="Lower reference pitch">−</button>
         <div class="flex-1 text-center tabular-nums"><span class="text-zinc-400">A4 =</span> <span class="text-lg font-semibold">{settings.a4}</span> <span class="text-zinc-400">Hz</span></div>
-        <button type="button" class="size-11 rounded-xl bg-black/40 text-xl active:bg-white/10 disabled:opacity-30" onclick={() => nudgeA4(1)} disabled={settings.a4 >= A4_MAX} aria-label="Raise reference pitch">+</button>
+        <button type="button" class="size-11 rounded-xl bg-black/40 text-xl disabled:opacity-30" onclick={() => nudgeA4(1)} disabled={settings.a4 >= A4_MAX} aria-label="Raise reference pitch">+</button>
       </div>
       {#if settings.a4 !== DEFAULT_SETTINGS.a4}
         <button type="button" class="text-xs text-sky-400" onclick={() => (settings.a4 = DEFAULT_SETTINGS.a4)}>Reset to 440 Hz</button>

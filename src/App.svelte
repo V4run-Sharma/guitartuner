@@ -148,7 +148,7 @@
 <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
   <div class="absolute inset-0 bg-[radial-gradient(120%_70%_at_50%_0%,#1b1b26_0%,#0b0b10_60%)]"></div>
   <div
-    class="absolute top-[18%] left-1/2 size-[130vw] max-w-[640px] -translate-x-1/2 rounded-full blur-3xl transition-[background-color,opacity] duration-500"
+    class="absolute top-[18%] left-1/2 size-[130vw] max-w-160 -translate-x-1/2 rounded-full blur-3xl transition-[background-color,opacity] duration-500"
     style:background-color={toneColor}
     style:opacity={glowOn ? (tone === 'good' ? 0.22 : 0.12) : 0}
   ></div>
@@ -159,7 +159,7 @@
     <div class="flex-1">
       <Segmented label="Tuner mode" options={modeOptions} bind:value={settings.mode} />
     </div>
-    <button type="button" class="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-300 active:bg-white/10" aria-label="Settings" onclick={() => (settingsOpen = true)}>
+    <button type="button" class="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/4 text-zinc-300" aria-label="Settings" onclick={() => (settingsOpen = true)}>
       <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
         <circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" />
@@ -172,7 +172,7 @@
     {#if settings.mode === 'instrument'}
       <TuningPicker bind:value={settings.tuningId} />
     {:else}
-      <div class="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+      <div class="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/4 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
         <span class="min-w-0 flex-1">
           <span class="block text-[11px] font-semibold tracking-[0.14em] text-zinc-500 uppercase">{settings.mode === 'metronome' ? 'Metronome' : 'Chromatic'}</span>
           <span class="block truncate text-base font-semibold text-zinc-100">{settings.mode === 'metronome' ? tempoName(settings.bpm) : 'Any note'}</span>
@@ -249,7 +249,7 @@
           {@const thickness = 1.5 + ((range.high - s.midi) / Math.max(1, range.high - range.low)) * 3.5}
           <button
             type="button"
-            class="group relative flex w-12 flex-col items-center gap-1.5 outline-none"
+            class="group relative flex w-12 flex-col items-center gap-1.5 outline-hidden"
             aria-pressed={isLocked}
             aria-label="{s.name}{s.octave}{isLocked ? ', locked' : ''}{tuned[i] ? ', tuned' : ''}"
             onclick={() => toggleLock(i)}
@@ -262,7 +262,7 @@
                   : 'border-white bg-zinc-100 text-zinc-900 shadow-[0_0_20px_rgba(255,255,255,0.25)]'
                 : tuned[i]
                   ? 'border-emerald-400/50 bg-emerald-400/10 text-emerald-300'
-                  : 'border-white/10 bg-white/[0.04] text-zinc-300'}
+                  : 'border-white/10 bg-white/4 text-zinc-300'}
                 {isLocked ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-ink' : ''}"
             >
               {s.name}
@@ -274,7 +274,7 @@
             </span>
             <!-- string, thicker for lower notes -->
             <span
-              class="h-7 rounded-full transition-colors {isTarget ? (inTune ? 'bg-emerald-400' : 'bg-zinc-200') : 'bg-gradient-to-b from-zinc-400 to-zinc-600'}"
+              class="h-7 rounded-full transition-colors {isTarget ? (inTune ? 'bg-emerald-400' : 'bg-zinc-200') : 'bg-linear-to-b from-zinc-400 to-zinc-600'}"
               style:width="{thickness}px"
               aria-hidden="true"
             ></span>
@@ -297,7 +297,7 @@
   {/if}
 
   {#if tuner.listening}
-    <button type="button" class="flex h-14 w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] text-sm font-medium text-zinc-300 active:bg-white/[0.07]" onclick={() => tuner.stop()}>
+    <button type="button" class="flex h-14 w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/3 text-sm font-medium text-zinc-300" onclick={() => tuner.stop()}>
       <span class="relative flex size-2.5">
         <span class="absolute inset-0 animate-ping rounded-full bg-rose-500 opacity-60"></span>
         <span class="relative size-2.5 rounded-full bg-rose-500"></span>
@@ -307,7 +307,7 @@
   {:else}
     <button
       type="button"
-      class="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-sky-400 to-sky-600 text-lg font-semibold text-white shadow-[0_10px_30px_-8px_rgba(56,189,248,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] transition active:scale-[0.99] active:brightness-95 disabled:opacity-60"
+      class="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-b from-sky-400 to-sky-600 text-lg font-semibold text-white shadow-[0_10px_30px_-8px_rgba(56,189,248,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] transition active:scale-[0.99] active:brightness-95 disabled:opacity-60"
       disabled={tuner.starting}
       onclick={() => tuner.start()}
     >

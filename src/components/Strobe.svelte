@@ -115,7 +115,7 @@
 </script>
 
 <div class="absolute inset-0 flex flex-col justify-center">
-  <canvas bind:this={canvas} class="h-full max-h-56 w-full select-none" aria-label={cents === null ? 'No pitch detected' : Math.abs(cents) <= tolerance ? 'In tune' : cents < 0 ? 'Flat' : 'Sharp'}></canvas>
+  <canvas bind:this={canvas} class="size-full max-h-56 select-none" aria-label={cents === null ? 'No pitch detected' : Math.abs(cents) <= tolerance ? 'In tune' : cents < 0 ? 'Flat' : 'Sharp'}></canvas>
 </div>
 <p class="pointer-events-none absolute inset-x-1 bottom-0 flex justify-between text-xs font-medium text-zinc-500" aria-hidden="true">
   <span>♭ flat</span>

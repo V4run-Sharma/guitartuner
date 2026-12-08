@@ -1,3 +1,5 @@
+// noinspection JSCheckFunctionSignatures
+
 import js from '@eslint/js'
 import globals from 'globals'
 import svelte from 'eslint-plugin-svelte'
